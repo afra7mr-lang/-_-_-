@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>تجهيز رابط معلمة</title>
+<title>تقرير معلمة</title>
+<meta property="og:title" content="تقرير معلمة">
+<meta name="twitter:title" content="تقرير معلمة">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
@@ -64,8 +66,6 @@
     font-size:clamp(24px,6vw,40px); line-height:1.3; padding:0; outline:none;
   }
   .title-pill input:focus{ outline:2px dashed var(--teal2); outline-offset:4px; border-radius:8px; }
-  .title-pill input[readonly]{ cursor:default; }
-  .title-pill input[readonly]:focus{ outline:none; }
   .title-pill input::placeholder{ font-size:clamp(18px,4.6vw,27px); font-weight:700; color:#7d9a92; }
   .diamond{ text-align:center; color:var(--teal); font-size:13px; margin:5px 0 2px; line-height:1; }
 
@@ -353,10 +353,9 @@
 
   <!-- ===== لوحة تحكم صاحبة الصفحة (لا تظهر للمعلمة) ===== -->
   <div class="admin-panel" id="adminPanel">
-    <h2>تجهيز رابط معلمة</h2>
-    <p class="ap-sub">اكتبي عنوان التقرير بنفسك لكل معلمة — لا يظهر أي عنوان تلقائيًا — وبياناتها الثابتة، واختاري الشعار والألوان والشكل، ثم جهّزي رابطها الخاص وأرسليه لها. كل رابط مستقل بعنوانه، وتقدرين تجهزين روابط لمعلمات جدد بلا حد.</p>
+    <h2>تقرير معلمة</h2>
+    <p class="ap-sub">اكتبي بيانات المعلمة الثابتة، واختاري الشعار والألوان والشكل، ثم جهّزي رابطها الخاص وأرسليه لها. عنوان التقرير تكتبه المعلمة بنفسها في صفحتها، وتقدرين تجهزين روابط لمعلمات جدد بلا حد.</p>
     <div class="ap-grid">
-      <div class="ap-field ap-wide"><label for="a-title">عنوان التقرير</label><input id="a-title" type="text" autocomplete="off" placeholder="اكتبي عنوان التقرير لهذه المعلمة…"></div>
       <div class="ap-field"><label for="a-teacher">اسم المعلمة</label><input id="a-teacher" type="text" autocomplete="off"></div>
       <div class="ap-field"><label for="a-school">اسم المدرسة</label><input id="a-school" type="text" autocomplete="off"></div>
       <div class="ap-field"><label for="a-subject">المادة</label><input id="a-subject" type="text" autocomplete="off"></div>
@@ -412,7 +411,7 @@
     </div>
 
     <div class="ap-actions">
-      <button class="btn-gen" id="a-generate" type="button">تجهيز رابط المعلمة</button>
+      <button class="btn-gen" id="a-generate" type="button">تجهيز تقرير معلمة</button>
       <button class="btn-new" id="a-new" type="button">بدء بيانات معلمة جديدة</button>
     </div>
     <div class="ap-status" id="a-status" role="status"></div>
@@ -452,7 +451,7 @@
 
     <div class="r-body">
       <div class="title-pill">
-        <input id="f-title" type="text" placeholder="عنوان التقرير" aria-label="عنوان التقرير" autocomplete="off" readonly>
+        <input id="f-title" type="text" placeholder="اكتبي عنوان التقرير هنا…" aria-label="عنوان التقرير" autocomplete="off">
       </div>
       <div class="diamond">◆</div>
 
@@ -585,9 +584,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      الثابتة وتجهّز رابطًا خاصًا لكل معلمة، بلا حد لعدد الروابط.
      وضع المعلمة (رابط فيه #t=...): البيانات الثابتة مقفلة، ولا تظهر
      لوحة التحكم، وتعدّل فقط المتغير. كل رابط مستقل عن غيره. */
-  var LEGACY_TITLE = "تقرير تفعيل إستراتيجية"; /* للروابط القديمة فقط */
   var DEFAULTS = {
-    reportTitle:"",
     teacher:"عائشة عوض", school:"ثانوية البندري بنت عبدالعزيز",
     subject:"فيزياء", classes:"ثاني ثانوي",
     admin1:"الإدارة العامة للتعليم بمنطقة نجران", admin2:"مكتب تعليم شرق نجران",
@@ -632,7 +629,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function encodeCfg(cfg){
     var o={};
-    if (cfg.reportTitle) o.r=cfg.reportTitle;
     if (cfg.teacher) o.t=cfg.teacher;
     if (cfg.school) o.s=cfg.school;
     if (cfg.subject) o.u=cfg.subject;
@@ -655,7 +651,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var o=JSON.parse(decodeURIComponent(escape(atob(b64))));
     var cfg={};
     for (var k in DEFAULTS) cfg[k]=DEFAULTS[k];
-    cfg.reportTitle = o.r ? o.r : LEGACY_TITLE;
     cfg.teacher=o.t||""; cfg.school=o.s||""; cfg.subject=o.u||""; cfg.classes=o.c||"";
     if (o.a!==undefined) cfg.admin1=o.a;
     if (o.b!==undefined) cfg.admin2=o.b;
@@ -695,12 +690,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     if (!dark) root.setProperty("--page",pal.page);
     document.body.setAttribute("data-shape", CFG.shape||"wave");
-    var reportTitle = (CFG.reportTitle||"").trim();
-    document.title = reportTitle || (teacherMode ? "تقرير" : "تجهيز رابط معلمة");
     var titleEl=document.getElementById("f-title");
-    if (titleEl) titleEl.value = reportTitle;
+    var typedTitle = titleEl ? titleEl.value.trim() : "";
+    document.title = typedTitle || "تقرير معلمة";
     var resultImg=document.getElementById("resultImg");
-    if (resultImg) resultImg.alt = reportTitle ? "صورة " + reportTitle + " بجميع البيانات والباركود" : "صورة التقرير بجميع البيانات والباركود";
+    if (resultImg) resultImg.alt = typedTitle ? "صورة " + typedTitle + " بجميع البيانات والباركود" : "صورة التقرير بجميع البيانات والباركود";
     if (typeof titleInput!=="undefined" && titleInput && typeof fitAll==="function") fitAll();
     document.getElementById("v-admin1").textContent = CFG.admin1||"";
     document.getElementById("v-admin2").textContent = CFG.admin2||"";
@@ -747,7 +741,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return;
     }
     if (!panel) return;
-    var fields={reportTitle:"a-title",teacher:"a-teacher",school:"a-school",subject:"a-subject",classes:"a-classes",
+    var fields={teacher:"a-teacher",school:"a-school",subject:"a-subject",classes:"a-classes",
                 admin1:"a-admin1",admin2:"a-admin2",term:"a-term",year:"a-year"};
     var status=document.getElementById("a-status");
     var output=document.getElementById("a-output");
@@ -834,11 +828,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     document.getElementById("a-generate").addEventListener("click",function(){
       for (var k in fields) CFG[k]=document.getElementById(fields[k]).value.trim();
-      if (!CFG.reportTitle){
-        setStatus("اكتبي عنوان التقرير أولًا، فهو ما سيظهر في تقرير المعلمة.",false);
-        document.getElementById("a-title").focus();
-        return;
-      }
       if (!CFG.teacher){
         setStatus("اكتبي اسم المعلمة أولًا.",false);
         document.getElementById("a-teacher").focus();
@@ -885,7 +874,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       } else fallback();
     });
     document.getElementById("a-new").addEventListener("click",function(){
-      CFG.reportTitle=""; CFG.teacher=""; CFG.school=""; CFG.subject=""; CFG.classes="";
+      CFG.teacher=""; CFG.school=""; CFG.subject=""; CFG.classes="";
       output.classList.remove("show");
       linkBox.value="";
       syncInputs(); applyCfg(); setStatus("",true);
@@ -955,6 +944,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     fitInput(strategyInput, 21, 13, 700);
   }
   [titleInput, appliedInput, strategyInput].forEach(function(i){ i.addEventListener("input", fitAll); });
+  titleInput.addEventListener("input", function(){ applyCfg(); });
   window.addEventListener("resize", fitAll);
   fitAll();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
